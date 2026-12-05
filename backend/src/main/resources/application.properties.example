@@ -3,3 +3,4 @@ spring.datasource.url=jdbc:postgresql://localhost:5432/cardash
 spring.datasource.username=cardash
 spring.datasource.password=${POSTGRES_PASSWORD}
 spring.jpa.hibernate.ddl-auto=update
+spring.jpa.open-in-view=false
