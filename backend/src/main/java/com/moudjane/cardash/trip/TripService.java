@@ -1,9 +1,11 @@
 package com.moudjane.cardash.trip;
 
 import com.moudjane.cardash.trip.dto.TripRequest;
+import com.moudjane.cardash.trip.dto.TripSummary;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -53,5 +55,12 @@ public class TripService {
         to.setHvTempMax(from.hvTempMax());
         to.setAmbient(from.ambient());
         to.setPoints(from.points());
+    }
+
+    @Transactional(readOnly = true)
+    public List<TripSummary> list() {
+        return repository.findAll().stream()
+                .map(TripSummary::from)
+                .toList();
     }
 }
