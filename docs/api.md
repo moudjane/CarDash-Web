@@ -30,7 +30,7 @@ Dates are ISO 8601 in UTC (`2026-12-03T08:12:00Z`). Fields marked *optional* may
 | `engineSeconds` | number | s, petrol engine running |
 | `maxSpeed` | number | km/h |
 | `fuelUsedLitres` | number | L |
-| `fuelSource` | string | `maf`, `tank` or `none` |
+| `fuelSource` | string | `MAF`, `TANK` or `NONE` |
 | `fuelStartPct`, `fuelEndPct` | number, optional | % of the tank |
 | `socStart`, `socEnd`, `socMin`, `socMax` | number, optional | hybrid battery charge, % |
 | `kwhOut`, `kwhRegen` | number | kWh drawn / recovered |
