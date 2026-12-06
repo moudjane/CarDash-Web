@@ -1,5 +1,6 @@
 package com.moudjane.cardash.trip;
 
+import com.moudjane.cardash.trip.dto.TripDetail;
 import com.moudjane.cardash.trip.dto.TripRequest;
 import com.moudjane.cardash.trip.dto.TripSummary;
 import jakarta.validation.Valid;
@@ -31,5 +32,16 @@ public class TripController {
     @GetMapping
     public List<TripSummary> list() {
         return service.list();
+    }
+
+    @GetMapping("/{id}")
+    public TripDetail get(@PathVariable UUID id) {
+        return service.get(id);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable UUID id) {
+        service.delete(id);
     }
 }
