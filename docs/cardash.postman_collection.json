@@ -1,0 +1,60 @@
+{
+  "info": {
+    "name": "CarDash API",
+    "description": "Requests of docs/api.md. Set the apiKey variable (Variables tab); never commit a real key.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{apiKey}}", "type": "string" }]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" },
+    { "key": "apiKey", "value": "" },
+    { "key": "tripId", "value": "3f2b8c1e-5a4d-4e8f-9b7a-1c2d3e4f5a6b" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "List trips",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/trips"
+      }
+    },
+    {
+      "name": "Get trip",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/trips/{{tripId}}"
+      }
+    },
+    {
+      "name": "Create or replace trip",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/trips/{{tripId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"startedAt\": \"2026-12-03T08:12:00Z\",\n  \"endedAt\": \"2026-12-03T08:41:30Z\",\n  \"distanceKm\": 18.4,\n  \"movingSeconds\": 1520,\n  \"evSeconds\": 610,\n  \"evKm\": 5.2,\n  \"engineSeconds\": 910,\n  \"maxSpeed\": 92,\n  \"fuelUsedLitres\": 0.71,\n  \"kwhOut\": 0.84,\n  \"kwhRegen\": 0.39,\n  \"maxKw\": 18.5,\n  \"maxRegenKw\": -12.1,\n  \"fuelSource\": \"MAF\",\n  \"fuelStartPct\": 62,\n  \"fuelEndPct\": 60,\n  \"socStart\": 55,\n  \"socEnd\": 58,\n  \"socMin\": 48,\n  \"socMax\": 61,\n  \"coolantMax\": 88,\n  \"hvTempMax\": 34,\n  \"ambient\": 7,\n  \"points\": [\n    {\"t\": 0, \"speed\": 0, \"kw\": 0.4, \"soc\": 55, \"rpm\": 0, \"fuelRate\": 0, \"lat\": 48.8566, \"lon\": 2.3522},\n    {\"t\": 1, \"speed\": 4, \"kw\": 3.1, \"soc\": 55, \"rpm\": 0, \"fuelRate\": 0, \"lat\": 48.8567, \"lon\": 2.3524}\n  ]\n}",
+          "options": { "raw": { "language": "json" } }
+        }
+      }
+    },
+    {
+      "name": "Delete trip",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/trips/{{tripId}}"
+      }
+    }
+  ]
+}
