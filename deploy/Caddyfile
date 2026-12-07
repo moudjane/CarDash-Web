@@ -1,0 +1,4 @@
+# /etc/caddy/Caddyfile on the VPS — one block per project
+cardash.moudjane.dev {
+    reverse_proxy localhost:8080
+}

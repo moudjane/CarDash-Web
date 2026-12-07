@@ -1,0 +1,6 @@
+target/
+.idea/
+.vscode/
+*.iml
+# Local config stays out of the image: the container gets its settings from env vars.
+src/main/resources/application.properties

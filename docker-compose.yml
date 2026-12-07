@@ -1,14 +1,38 @@
 services:
   postgres:
     image: postgres:17
+    restart: unless-stopped
     environment:
       POSTGRES_DB: cardash
       POSTGRES_USER: cardash
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cardash -d cardash"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/cardash
+      SPRING_DATASOURCE_USERNAME: cardash
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      SPRING_JPA_HIBERNATE_DDLAUTO: update
+      SPRING_JPA_OPENINVIEW: "false"
+      SERVER_SERVLET_CONTEXTPATH: /api
+      SERVER_FORWARDHEADERSSTRATEGY: framework
+      CARDASH_APIKEY: ${CARDASH_API_KEY:?set CARDASH_API_KEY in .env}
+    ports:
+      - "127.0.0.1:8080:8080"
 
 volumes:
   pgdata:
