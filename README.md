@@ -4,42 +4,59 @@ Server side of [CarDash](https://github.com/moudjane/CarDash-iOS), an iPhone das
 
 The iOS app uploads each finished trip here. The API stores the trips with their second-by-second points (speed, battery power, charge, rpm, fuel rate, GPS), and a private website will show the history.
 
+```
+car ──OBD2──→ iPhone ──HTTPS──→ Caddy ──→ Spring Boot API ──→ PostgreSQL
+                                └──────────── VPS ────────────┘
+```
+
 ## Structure
 
 ```
-backend/             REST API: Spring Boot 4, Java 25, PostgreSQL
+backend/             REST API: Spring Boot 4, Java 25, PostgreSQL (+ Dockerfile)
 frontend/            website: Angular (to come)
+deploy/Caddyfile     reverse proxy config on the VPS (HTTPS)
 docs/api.md          API contract
 docs/*.postman_*     Postman collection
-docker-compose.yml   PostgreSQL for local development
+docker-compose.yml   PostgreSQL + API
+.env.example         secrets to set in .env
 ```
 
 ## Run locally
 
-Requirements: Java 25, Docker.
+Requirements: Docker.
 
-1. Create a `.env` file at the root (it is git-ignored):
-   ```
-   POSTGRES_PASSWORD=choose-a-password
-   ```
-2. Start the database:
+1. Create the `.env` file (git-ignored) and fill in both values:
    ```bash
-   docker compose up -d
+   cp .env.example .env
+   openssl rand -hex 32   # once per value
    ```
-3. Configure the API:
+2. Start the database and the API:
    ```bash
-   cp backend/src/main/resources/application.properties.example backend/src/main/resources/application.properties
+   docker compose up -d --build
    ```
-4. Start the API with two environment variables:
-   ```bash
-   cd backend
-   POSTGRES_PASSWORD=choose-a-password CARDASH_API_KEY=$(openssl rand -hex 32) ./mvnw spring-boot:run
-   ```
-   Keep the generated key: clients need it.
-5. Check:
+3. Check:
    ```bash
    curl http://localhost:8080/api/health
    ```
+
+Both containers are published on `127.0.0.1` only.
+
+### From IntelliJ
+
+To run the API from the IDE instead, stop its container (`docker compose stop backend`), copy `backend/src/main/resources/application.properties.example` to `application.properties`, and set `POSTGRES_PASSWORD` and `CARDASH_API_KEY` in the run configuration.
+
+## Deployment
+
+On an Ubuntu VPS with Docker and Caddy, behind a DNS record for the domain:
+
+```bash
+git clone https://github.com/moudjane/CarDash-Web.git && cd CarDash-Web
+cp .env.example .env && chmod 600 .env   # fill in new secrets
+docker compose up -d --build
+cp deploy/Caddyfile /etc/caddy/Caddyfile && systemctl reload caddy
+```
+
+Caddy gets and renews the Let's Encrypt certificate. Update with `git pull && docker compose up -d --build`.
 
 ## API
 
@@ -59,14 +76,15 @@ Every `/trips` call needs `Authorization: Bearer <CARDASH_API_KEY>`. Full contra
 
 ```bash
 cd backend
-POSTGRES_PASSWORD=choose-a-password CARDASH_API_KEY=test ./mvnw test
+POSTGRES_PASSWORD=your-password CARDASH_API_KEY=test ./mvnw test
 ```
 
 ## Roadmap
 
 - [x] REST API for trips, API key
 - [x] Upload from the iOS app
+- [x] Deployment on a VPS with HTTPS
+- [ ] Database backups
 - [ ] Controller tests
 - [ ] Angular website
-- [ ] Deployment on a VPS with HTTPS
 - [ ] Database migrations with Flyway
