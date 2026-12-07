@@ -84,7 +84,7 @@ POSTGRES_PASSWORD=your-password CARDASH_API_KEY=test ./mvnw test
 - [x] REST API for trips, API key
 - [x] Upload from the iOS app
 - [x] Deployment on a VPS with HTTPS
-- [ ] Database backups
+- [x] Database backups
 - [ ] Controller tests
 - [ ] Angular website
 - [ ] Database migrations with Flyway
