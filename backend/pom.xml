@@ -10,10 +10,10 @@
 	</parent>
 	<groupId>com.moudjane</groupId>
 	<artifactId>cardash-api</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
-	<name/>
-	<description/>
-	<url/>
+	<version>0.1.0</version>
+	<name>cardash-api</name>
+	<description>API for the CarDash application</description>
+	<url>https://github.com/moudjane/cardash-web</url>
 	<licenses>
 		<license/>
 	</licenses>
