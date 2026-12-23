@@ -2,12 +2,11 @@ import { Component, inject } from '@angular/core';
 import { TripApi } from '../trip-api';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { TripSummary } from '../trip.model';
-import { JsonPipe } from '@angular/common';
+import { DecimalPipe, DatePipe } from '@angular/common';
 
 @Component({
-  imports: [JsonPipe],
+  imports: [DecimalPipe, DatePipe],
   selector: 'app-trip-list',
-  styleUrl: './trip-list.scss',
   templateUrl: './trip-list.html',
 })
 export class TripList {
