@@ -1,4 +1,9 @@
-<h1 class="mb-8 font-sans text-[2.5rem] font-semibold tracking-[-0.04em] text-fg">Trajets</h1>
+<h1
+  class="mb-8 font-sans text-[2.5rem] font-semibold tracking-[-0.04em] text-fg"
+  i18n="@@trips.title"
+>
+  Trips
+</h1>
 
 <ul class="border-t border-dashed border-line">
   @for (trip of trips(); track trip.id) {
@@ -35,6 +40,6 @@
       </a>
     </li>
   } @empty {
-    <li class="border-b border-dashed border-line px-3 py-3.5">Aucun trajet</li>
+    <li class="border-b border-dashed border-line px-3 py-3.5" i18n="@@trips.empty">No trips</li>
   }
 </ul>

@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
+import { lang, setLang } from './i18n';
 
 @Component({
   imports: [RouterOutlet, RouterLink],
@@ -7,5 +8,6 @@ import { RouterLink, RouterOutlet } from '@angular/router';
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('cardash-web');
+  protected readonly lang = lang;
+  protected readonly setLang = setLang;
 }

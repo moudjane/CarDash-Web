@@ -7,6 +7,9 @@
   "newProjectRoot": "projects",
   "projects": {
     "cardash-web": {
+      "i18n": {
+        "sourceLocale": "en-US"
+      },
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -38,7 +41,8 @@
               "@fontsource-variable/geist-mono/index.css",
               "maplibre-gl/dist/maplibre-gl.css",
               "src/styles.css"
-            ]
+            ],
+            "polyfills": ["@angular/localize/init"]
           },
           "configurations": {
             "production": {

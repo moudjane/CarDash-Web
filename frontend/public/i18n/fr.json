@@ -1,0 +1,31 @@
+{
+  "locale": "fr",
+  "translations": {
+    "app.language": "Langue",
+    "trip.back": "← Trajets",
+    "trip.distance": "Distance",
+    "trip.duration": "Durée",
+    "trip.consumption": "Consommation",
+    "trip.electric": "Électrique",
+    "trip.maxSpeed": "Vitesse max",
+    "trip.battery": "Batterie",
+    "trip.energy": "Énergie",
+    "trip.energyRegen": "{$INTERPOLATION} kWh récupérés",
+    "trip.ambient": "Extérieur",
+    "trip.route": "Trajet",
+    "map.legend.ev": "Électrique",
+    "map.legend.engine": "Moteur thermique",
+    "trip.notFound": "Trajet introuvable.",
+    "common.loading": "Chargement…",
+    "trips.title": "Trajets",
+    "trips.empty": "Aucun trajet",
+    "map.fullscreen": "Plein écran",
+    "map.exitFullscreen": "Quitter le plein écran",
+    "map.exitFullscreenHint": "Quitter le plein écran (Échap)",
+    "map.dark": "Sombre",
+    "map.light": "Clair",
+    "map.zoomWindows": "Ctrl + molette pour zoomer",
+    "map.zoomMac": "⌘ + molette pour zoomer",
+    "map.zoomMobile": "Deux doigts pour déplacer la carte"
+  }
+}

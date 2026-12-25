@@ -1,4 +1,4 @@
-<a routerLink="/trips" class="text-muted hover:text-fg">← Trajets</a>
+<a routerLink="/trips" class="text-muted hover:text-fg" i18n="@@trip.back">← Trips</a>
 
 @if (trip.hasValue()) {
   @let t = trip.value();
@@ -12,22 +12,23 @@
 
   <dl class="grid grid-cols-2 border-t border-l border-dashed border-line sm:grid-cols-4">
     <div class="border-r border-b border-dashed border-line p-4">
-      <dt>Distance</dt>
+      <dt i18n="@@trip.distance">Distance</dt>
       <dd class="text-2xl text-fg tabular-nums">
         {{ t.distanceKm | number: '1.1-1' }} <span class="text-base text-muted">km</span>
       </dd>
     </div>
     <div class="border-r border-b border-dashed border-line p-4">
-      <dt>Durée</dt>
+      <dt i18n="@@trip.duration">Duration</dt>
       <dd class="text-2xl text-fg tabular-nums">
         {{ t.movingSeconds / 60 | number: '1.0-0' }} <span class="text-base text-muted">min</span>
       </dd>
     </div>
     <div class="border-r border-b border-dashed border-line p-4">
-      <dt>Consommation</dt>
+      <dt i18n="@@trip.consumption">Fuel consumption</dt>
       <dd class="text-2xl text-fg tabular-nums">
         @if (consumption(t); as l100) {
-          {{ l100 | number: '1.1-1' }} <span class="text-base text-muted">L/100</span>
+          {{ l100 | number: '1.1-1' }}
+          <span class="text-base text-muted">L/100</span>
         } @else {
           –
         }
@@ -35,18 +36,18 @@
       <dd class="text-sm">{{ t.fuelUsedLitres | number: '1.2-2' }} L</dd>
     </div>
     <div class="border-r border-b border-dashed border-line p-4">
-      <dt>Électrique</dt>
+      <dt i18n="@@trip.electric">Electric</dt>
       <dd class="text-2xl text-fg tabular-nums">{{ evShare(t) | percent }}</dd>
       <dd class="text-sm">{{ t.evKm | number: '1.1-1' }} km</dd>
     </div>
     <div class="border-r border-b border-dashed border-line p-4">
-      <dt>Vitesse max</dt>
+      <dt i18n="@@trip.maxSpeed">Top speed</dt>
       <dd class="text-2xl text-fg tabular-nums">
         {{ t.maxSpeed | number: '1.0-0' }} <span class="text-base text-muted">km/h</span>
       </dd>
     </div>
     <div class="border-r border-b border-dashed border-line p-4">
-      <dt>Batterie</dt>
+      <dt i18n="@@trip.battery">Battery</dt>
       <dd class="text-2xl text-fg tabular-nums">
         @if (t.socStart !== null && t.socEnd !== null) {
           {{ t.socStart | number: '1.0-0' }} → {{ t.socEnd | number: '1.0-0' }}
@@ -57,17 +58,20 @@
       </dd>
     </div>
     <div class="border-r border-b border-dashed border-line p-4">
-      <dt>Énergie</dt>
+      <dt i18n="@@trip.energy">Energy</dt>
       <dd class="text-2xl text-fg tabular-nums">
         {{ t.kwhOut | number: '1.2-2' }} <span class="text-base text-muted">kWh</span>
       </dd>
-      <dd class="text-sm">{{ t.kwhRegen | number: '1.2-2' }} kWh récupérés</dd>
+      <dd class="text-sm" i18n="@@trip.energyRegen">
+        {{ t.kwhRegen | number: '1.2-2' }} kWh recovered
+      </dd>
     </div>
     <div class="border-r border-b border-dashed border-line p-4">
-      <dt>Extérieur</dt>
+      <dt i18n="@@trip.ambient">Outside</dt>
       <dd class="text-2xl text-fg tabular-nums">
         @if (t.ambient !== null) {
-          {{ t.ambient | number: '1.0-0' }} <span class="text-base text-muted">°C</span>
+          {{ t.ambient | number: '1.0-0' }}
+          <span class="text-base text-muted">°C</span>
         } @else {
           –
         }
@@ -77,19 +81,22 @@
 
   <section class="mt-10">
     <div class="mb-3 flex items-baseline justify-between">
-      <h2 class="font-sans text-xl font-semibold text-fg">Trajet</h2>
+      <h2 class="font-sans text-xl font-semibold text-fg" i18n="@@trip.route">Route</h2>
       <p class="flex gap-4 text-sm">
-        <span><span class="mr-1 inline-block size-2 rounded-full bg-ev"></span>Électrique</span>
-        <span
-          ><span class="mr-1 inline-block size-2 rounded-full bg-engine"></span>Moteur
-          thermique</span
-        >
+        <span>
+          <span class="mr-1 inline-block size-2 rounded-full bg-ev"></span>
+          <span i18n="@@map.legend.ev">Electric</span>
+        </span>
+        <span>
+          <span class="mr-1 inline-block size-2 rounded-full bg-engine"></span>
+          <span i18n="@@map.legend.engine">Petrol engine</span>
+        </span>
       </p>
     </div>
     <app-trip-map [points]="t.points" />
   </section>
 } @else if (trip.error()) {
-  <p class="mt-6 text-fg">Trajet introuvable.</p>
+  <p class="mt-6 text-fg" i18n="@@trip.notFound">Trip not found.</p>
 } @else {
-  <p class="mt-6">Chargement…</p>
+  <p class="mt-6" i18n="@@common.loading">Loading…</p>
 }

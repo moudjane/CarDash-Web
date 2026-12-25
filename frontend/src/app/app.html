@@ -1,5 +1,30 @@
-<header class="border-b border-dashed border-line px-6 pt-8 pb-5">
+<header
+  class="flex items-baseline justify-between border-b border-dashed border-line px-6 pt-8 pb-5"
+>
   <a class="font-sans text-xl font-semibold tracking-tight text-fg" routerLink="/trips">CarDash</a>
+
+  <div
+    class="flex border border-line text-sm"
+    i18n-aria-label="@@app.language"
+    aria-label="Language"
+  >
+    <button
+      type="button"
+      (click)="setLang('en')"
+      [attr.aria-pressed]="lang === 'en'"
+      class="px-2 py-0.5 text-fg hover:bg-fg hover:text-bg aria-pressed:bg-fg aria-pressed:text-bg"
+    >
+      EN
+    </button>
+    <button
+      type="button"
+      (click)="setLang('fr')"
+      [attr.aria-pressed]="lang === 'fr'"
+      class="px-2 py-0.5 text-fg hover:bg-fg hover:text-bg aria-pressed:bg-fg aria-pressed:text-bg"
+    >
+      FR
+    </button>
+  </div>
 </header>
 
 <main class="mx-auto max-w-4xl px-6 pt-10 pb-16">

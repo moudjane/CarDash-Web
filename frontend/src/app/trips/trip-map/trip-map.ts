@@ -63,16 +63,18 @@ const BUTTON =
           (click)="setTheme('dark')"
           [attr.aria-pressed]="theme() === 'dark'"
           class="${BUTTON}"
+          i18n="@@map.dark"
         >
-          Sombre
+          Dark
         </button>
         <button
           type="button"
           (click)="setTheme('light')"
           [attr.aria-pressed]="theme() === 'light'"
           class="${BUTTON}"
+          i18n="@@map.light"
         >
-          Clair
+          Light
         </button>
         <button
           type="button"
@@ -85,8 +87,8 @@ const BUTTON =
         <button
           type="button"
           (click)="toggleFullscreen()"
-          [attr.aria-label]="fullscreen() ? 'Quitter le plein écran' : 'Plein écran'"
-          [title]="fullscreen() ? 'Quitter le plein écran (Échap)' : 'Plein écran'"
+          [attr.aria-label]="fullscreen() ? text.exitFullscreen : text.fullscreen"
+          [title]="fullscreen() ? text.exitFullscreenHint : text.fullscreen"
           class="${BUTTON} border-l border-line"
         >
           {{ fullscreen() ? '✕' : '⛶' }}
@@ -105,6 +107,11 @@ export class TripMap {
   private map?: Map;
 
   protected readonly fullscreen = signal(false);
+  protected readonly text = {
+    fullscreen: $localize`:@@map.fullscreen:Full screen`,
+    exitFullscreen: $localize`:@@map.exitFullscreen:Exit full screen`,
+    exitFullscreenHint: $localize`:@@map.exitFullscreenHint:Exit full screen (Esc)`,
+  };
   private readonly frame = viewChild.required<ElementRef<HTMLDivElement>>('frame');
 
   protected toggleFullscreen(): void {
@@ -148,9 +155,9 @@ export class TripMap {
         attributionControl: { compact: true },
         cooperativeGestures: true,
         locale: {
-          'CooperativeGesturesHandler.WindowsHelpText': 'Ctrl + molette pour zoomer',
-          'CooperativeGesturesHandler.MacHelpText': '⌘ + molette pour zoomer',
-          'CooperativeGesturesHandler.MobileHelpText': 'Deux doigts pour déplacer la carte',
+          'CooperativeGesturesHandler.WindowsHelpText': $localize`:@@map.zoomWindows:Use Ctrl + scroll to zoom`,
+          'CooperativeGesturesHandler.MacHelpText': $localize`:@@map.zoomMac:Use ⌘ + scroll to zoom`,
+          'CooperativeGesturesHandler.MobileHelpText': $localize`:@@map.zoomMobile:Use two fingers to move the map`,
         },
       });
       this.map = map;
