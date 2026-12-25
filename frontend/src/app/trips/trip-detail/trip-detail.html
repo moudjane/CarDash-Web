@@ -80,19 +80,7 @@
   </dl>
 
   <section class="mt-10">
-    <div class="mb-3 flex items-baseline justify-between">
-      <h2 class="font-sans text-xl font-semibold text-fg" i18n="@@trip.route">Route</h2>
-      <p class="flex gap-4 text-sm">
-        <span>
-          <span class="mr-1 inline-block size-2 rounded-full bg-ev"></span>
-          <span i18n="@@map.legend.ev">Electric</span>
-        </span>
-        <span>
-          <span class="mr-1 inline-block size-2 rounded-full bg-engine"></span>
-          <span i18n="@@map.legend.engine">Petrol engine</span>
-        </span>
-      </p>
-    </div>
+    <h2 class="mb-3 font-sans text-xl font-semibold text-fg" i18n="@@trip.route">Route</h2>
     <app-trip-map [points]="t.points" />
   </section>
 } @else if (trip.error()) {

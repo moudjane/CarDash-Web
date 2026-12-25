@@ -26,6 +26,14 @@
     "map.light": "Clair",
     "map.zoomWindows": "Ctrl + molette pour zoomer",
     "map.zoomMac": "⌘ + molette pour zoomer",
-    "map.zoomMobile": "Deux doigts pour déplacer la carte"
+    "map.zoomMobile": "Deux doigts pour déplacer la carte",
+    "map.colorBy.mode": "Mode",
+    "map.colorBy.speed": "Vitesse",
+    "map.colorBy.power": "Puissance",
+    "map.colorBy.fuel": "Essence",
+    "map.legend.recovery": "Récupération",
+    "map.legend.acceleration": "Accélération",
+    "map.hover.electric": "Électrique",
+    "map.hover.engine": "Thermique"
   }
 }

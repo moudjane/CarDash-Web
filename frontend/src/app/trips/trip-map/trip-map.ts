@@ -1,6 +1,7 @@
 import {
   Component,
   DestroyRef,
+  LOCALE_ID,
   ElementRef,
   afterNextRender,
   inject,
@@ -8,10 +9,17 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { Map } from 'maplibre-gl';
+import { Map, Popup } from 'maplibre-gl';
 import type { FeatureCollection, LineString, Point } from 'geojson';
 import { TripPoint } from '../trip.model';
-import { boundsOf, endsOf, toRoute } from './trip-route';
+import {
+  boundsOf,
+  colorFor,
+  endsOf,
+  toSegments,
+  type ColorBy,
+  type SegmentProps,
+} from './trip-route';
 import { THEMES, type Theme, brightenLabels } from './trip-styles';
 
 const PITCH_3D = 60;
@@ -26,6 +34,7 @@ export class TripMap {
 
   protected readonly theme = signal<Theme>('dark');
   protected readonly is3d = signal(false);
+  protected readonly colorBy = signal<ColorBy>('mode');
 
   private readonly container = viewChild.required<ElementRef<HTMLDivElement>>('container');
   private map?: Map;
@@ -60,15 +69,21 @@ export class TripMap {
     this.map?.setStyle(THEMES[theme].url);
   }
 
+  protected setColorBy(by: ColorBy): void {
+    this.colorBy.set(by);
+    this.map?.setPaintProperty('route', 'line-color', routeColor(by));
+  }
+
   constructor() {
     const destroyRef = inject(DestroyRef);
+    const locale = inject(LOCALE_ID);
 
     afterNextRender(() => {
       const located = this.points().filter((p) => p.lat !== null && p.lon !== null);
       if (located.length < 2) {
         return;
       }
-      const route = toRoute(located);
+      const route = toSegments(located);
       const ends = endsOf(located);
 
       const map = new Map({
@@ -99,8 +114,12 @@ export class TripMap {
       document.addEventListener('fullscreenchange', onFullscreen);
       destroyRef.onDestroy(() => document.removeEventListener('fullscreenchange', onFullscreen));
 
+      showValuesOnHover(map, locale);
+
       // 'style.load' also fires after each setStyle, which drops our layers.
-      map.on('style.load', () => drawOverlays(map, THEMES[this.theme()], route, ends));
+      map.on('style.load', () =>
+        drawOverlays(map, THEMES[this.theme()], this.colorBy(), route, ends),
+      );
     });
   }
 }
@@ -108,7 +127,8 @@ export class TripMap {
 function drawOverlays(
   map: Map,
   theme: (typeof THEMES)[Theme],
-  route: FeatureCollection<LineString, { electric: boolean }>,
+  colorBy: ColorBy,
+  route: FeatureCollection<LineString, SegmentProps>,
   ends: FeatureCollection<Point, { end: 'start' | 'arrival' }>,
 ): void {
   if (theme.brighten) {
@@ -119,9 +139,6 @@ function drawOverlays(
       map.setLayoutProperty(id, 'visibility', 'none');
     }
   }
-  const css = getComputedStyle(document.documentElement);
-  const color = (name: string) => css.getPropertyValue(name).trim();
-
   if (!map.getLayer('building-3d')) {
     // Below the labels, or the buildings hide the names.
     const firstLabel = map.getStyle().layers.find((layer) => layer.type === 'symbol')?.id;
@@ -152,6 +169,13 @@ function drawOverlays(
     layout: { 'line-cap': 'round', 'line-join': 'round' },
     paint: { 'line-color': theme.edge, 'line-width': 9 },
   });
+  // Invisible and wider than the route: easier to hover.
+  map.addLayer({
+    id: 'route-hover',
+    type: 'line',
+    source: 'route',
+    paint: { 'line-color': '#000000', 'line-opacity': 0, 'line-width': 18 },
+  });
   map.addLayer({
     id: 'route',
     type: 'line',
@@ -159,7 +183,7 @@ function drawOverlays(
     layout: { 'line-cap': 'round', 'line-join': 'round' },
     paint: {
       'line-width': 5,
-      'line-color': ['case', ['get', 'electric'], color('--color-ev'), color('--color-engine')],
+      'line-color': routeColor(colorBy),
     },
   });
 
@@ -174,5 +198,43 @@ function drawOverlays(
       'circle-stroke-color': theme.marker,
       'circle-stroke-width': 2.5,
     },
+  });
+}
+
+function routeColor(by: ColorBy) {
+  return colorFor(by, cssColor('--color-ev'), cssColor('--color-engine'));
+}
+
+function cssColor(name: string): string {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+/** A bubble with the segment's values under the mouse: speed, power, fuel, mode and time. */
+function showValuesOnHover(map: Map, locale: string): void {
+  const popup = new Popup({ closeButton: false, closeOnClick: false, offset: 12 });
+  const number = (value: number, digits: number) =>
+    value.toLocaleString(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  const electric = $localize`:@@map.hover.electric:Electric`;
+  const engine = $localize`:@@map.hover.engine:Petrol`;
+
+  map.on('mousemove', 'route-hover', (e) => {
+    const p = e.features?.[0]?.properties as SegmentProps | undefined;
+    if (!p) {
+      return;
+    }
+    const minutes = Math.floor(p.elapsed / 60);
+    const seconds = String(Math.floor(p.elapsed % 60)).padStart(2, '0');
+    map.getCanvas().style.cursor = 'pointer';
+    popup
+      .setLngLat(e.lngLat)
+      .setText(
+        `${minutes}:${seconds} · ${number(p.speed, 0)} km/h · ${number(p.kw, 1)} kW · ` +
+          `${number(p.fuel, 1)} L/h · ${p.electric ? electric : engine}`,
+      )
+      .addTo(map);
+  });
+  map.on('mouseleave', 'route-hover', () => {
+    map.getCanvas().style.cursor = '';
+    popup.remove();
   });
 }

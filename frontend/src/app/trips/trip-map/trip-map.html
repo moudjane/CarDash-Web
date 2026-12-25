@@ -41,4 +41,77 @@
       {{ fullscreen() ? '✕' : '⛶' }}
     </button>
   </div>
+  <div class="absolute top-3 left-3 flex border border-line bg-bg/80 backdrop-blur">
+    <button
+      type="button"
+      (click)="setColorBy('mode')"
+      [attr.aria-pressed]="colorBy() === 'mode'"
+      class="px-3 py-1 text-sm text-fg hover:bg-fg hover:text-bg aria-pressed:bg-fg aria-pressed:text-bg"
+      i18n="@@map.colorBy.mode"
+    >
+      Mode
+    </button>
+    <button
+      type="button"
+      (click)="setColorBy('speed')"
+      [attr.aria-pressed]="colorBy() === 'speed'"
+      class="px-3 py-1 text-sm text-fg hover:bg-fg hover:text-bg aria-pressed:bg-fg aria-pressed:text-bg"
+      i18n="@@map.colorBy.speed"
+    >
+      Speed
+    </button>
+    <button
+      type="button"
+      (click)="setColorBy('power')"
+      [attr.aria-pressed]="colorBy() === 'power'"
+      class="px-3 py-1 text-sm text-fg hover:bg-fg hover:text-bg aria-pressed:bg-fg aria-pressed:text-bg"
+      i18n="@@map.colorBy.power"
+    >
+      Power
+    </button>
+    <button
+      type="button"
+      (click)="setColorBy('fuel')"
+      [attr.aria-pressed]="colorBy() === 'fuel'"
+      class="px-3 py-1 text-sm text-fg hover:bg-fg hover:text-bg aria-pressed:bg-fg aria-pressed:text-bg"
+      i18n="@@map.colorBy.fuel"
+    >
+      Fuel
+    </button>
+  </div>
+
+  <div
+    class="absolute bottom-3 left-3 flex items-center gap-2 border border-line bg-bg/80 px-3 py-1.5 text-sm tabular-nums backdrop-blur"
+  >
+    @switch (colorBy()) {
+      @case ('mode') {
+        <span class="inline-block size-2 rounded-full bg-ev"></span>
+        <span class="mr-2" i18n="@@map.legend.ev">Electric</span>
+        <span class="inline-block size-2 rounded-full bg-engine"></span>
+        <span i18n="@@map.legend.engine">Petrol engine</span>
+      }
+      @case ('speed') {
+        <span>0</span>
+        <span
+          class="h-2 w-32 rounded-full bg-[linear-gradient(to_right,#3b82f6,#a3e635_23%,#facc15_38%,#ef4444_54%,#ec4899_69%,#a855f7_85%,#6d28d9)]"
+        ></span>
+        <span>130 km/h</span>
+      }
+      @case ('power') {
+        <span i18n="@@map.legend.recovery">Recovery</span>
+        <span
+          class="h-2 w-32 rounded-full bg-[linear-gradient(to_right,#3b82f6,#9ca3af_50%,#facc15_77%,#ef4444)]"
+        ></span>
+        <span i18n="@@map.legend.acceleration">Acceleration</span>
+        <span class="text-muted">−15 … +15 kW</span>
+      }
+      @case ('fuel') {
+        <span>0</span>
+        <span
+          class="h-2 w-32 rounded-full bg-[linear-gradient(to_right,#4b5563,#fb923c_33%,#ef4444)]"
+        ></span>
+        <span>6 L/h</span>
+      }
+    }
+  </div>
 </div>
