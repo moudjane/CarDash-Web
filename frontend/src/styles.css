@@ -5,6 +5,8 @@
   --color-fg: #ededed;
   --color-muted: #a1a1a1;
   --color-line: #2e2e2e;
+  --color-ev: #4ade80;
+  --color-engine: #fb923c;
   --font-sans: 'Geist Variable', system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
 }
@@ -25,4 +27,20 @@
   strong {
     @apply text-fg font-medium;
   }
+}
+
+.maplibregl-ctrl-attrib.maplibregl-compact {
+  background: rgb(0 0 0 / 0.6);
+  color: var(--color-muted);
+}
+.maplibregl-ctrl-attrib a {
+  color: var(--color-muted);
+}
+.maplibregl-ctrl-attrib-button {
+  filter: invert(1);
+  opacity: 0.5;
+}
+.maplibregl-cooperative-gesture-screen {
+  background: rgb(0 0 0 / 0.7);
+  font-family: var(--font-mono);
 }
