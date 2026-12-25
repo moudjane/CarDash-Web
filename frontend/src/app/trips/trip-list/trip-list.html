@@ -2,32 +2,37 @@
 
 <ul class="border-t border-dashed border-line">
   @for (trip of trips(); track trip.id) {
-    <li
-      class="group grid grid-cols-[1fr_6rem_5rem_7rem] gap-4 border-b border-dashed border-line px-3 py-3.5 tabular-nums transition-colors hover:bg-fg hover:text-bg max-sm:grid-cols-[1fr_auto]"
-    >
-      <span class="text-fg group-hover:text-bg max-sm:col-span-full">
-        {{ trip.startedAt | date: 'EEE d MMM, HH:mm' }}
-      </span>
-      <span class="text-right">
-        <span class="font-medium text-fg group-hover:text-bg">{{
-          trip.distanceKm | number: '1.1-1'
-        }}</span>
-        km
-      </span>
-      <span class="text-right">
-        <span class="font-medium text-fg group-hover:text-bg">{{
-          trip.movingSeconds / 60 | number: '1.0-0'
-        }}</span>
-        min
-      </span>
-      <span class="text-right">
-        @if (consumption(trip); as l100) {
-          <span class="font-medium text-fg group-hover:text-bg">{{ l100 | number: '1.1-1' }}</span>
-          L/100
-        } @else {
-          –
-        }
-      </span>
+    <li class="border-b border-dashed border-line">
+      <a
+        [routerLink]="['/trips', trip.id]"
+        class="group grid grid-cols-[1fr_6rem_5rem_7rem] gap-4 px-3 py-3.5 tabular-nums transition-colors hover:bg-fg hover:text-bg focus-visible:bg-fg focus-visible:text-bg focus-visible:outline-none max-sm:grid-cols-[1fr_auto]"
+      >
+        <span class="text-fg group-hover:text-bg group-focus-visible:text-bg max-sm:col-span-full">
+          {{ trip.startedAt | date: 'EEE d MMM, HH:mm' }}
+        </span>
+        <span class="text-right">
+          <span class="font-medium text-fg group-hover:text-bg group-focus-visible:text-bg">{{
+            trip.distanceKm | number: '1.1-1'
+          }}</span>
+          km
+        </span>
+        <span class="text-right">
+          <span class="font-medium text-fg group-hover:text-bg group-focus-visible:text-bg">{{
+            trip.movingSeconds / 60 | number: '1.0-0'
+          }}</span>
+          min
+        </span>
+        <span class="text-right">
+          @if (consumption(trip); as l100) {
+            <span class="font-medium text-fg group-hover:text-bg group-focus-visible:text-bg">{{
+              l100 | number: '1.1-1'
+            }}</span>
+            L/100
+          } @else {
+            –
+          }
+        </span>
+      </a>
     </li>
   } @empty {
     <li class="border-b border-dashed border-line px-3 py-3.5">Aucun trajet</li>
