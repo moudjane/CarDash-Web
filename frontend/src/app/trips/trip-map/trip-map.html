@@ -1,0 +1,44 @@
+<div #frame class="relative bg-bg">
+  <div
+    #container
+    class="w-full border border-dashed border-line"
+    [class]="fullscreen() ? 'h-screen' : 'h-[28rem]'"
+  ></div>
+  <div class="absolute top-3 right-3 flex border border-line bg-bg/80 backdrop-blur">
+    <button
+      type="button"
+      (click)="setTheme('dark')"
+      [attr.aria-pressed]="theme() === 'dark'"
+      class="px-3 py-1 text-sm text-fg hover:bg-fg hover:text-bg aria-pressed:bg-fg aria-pressed:text-bg"
+      i18n="@@map.dark"
+    >
+      Dark
+    </button>
+    <button
+      type="button"
+      (click)="setTheme('light')"
+      [attr.aria-pressed]="theme() === 'light'"
+      class="px-3 py-1 text-sm text-fg hover:bg-fg hover:text-bg aria-pressed:bg-fg aria-pressed:text-bg"
+      i18n="@@map.light"
+    >
+      Light
+    </button>
+    <button
+      type="button"
+      (click)="toggle3d()"
+      [attr.aria-pressed]="is3d()"
+      class="px-3 py-1 text-sm text-fg hover:bg-fg hover:text-bg aria-pressed:bg-fg aria-pressed:text-bg border-l border-line"
+    >
+      3D
+    </button>
+    <button
+      type="button"
+      (click)="toggleFullscreen()"
+      [attr.aria-label]="fullscreen() ? text.exitFullscreen : text.fullscreen"
+      [title]="fullscreen() ? text.exitFullscreenHint : text.fullscreen"
+      class="px-3 py-1 text-sm text-fg hover:bg-fg hover:text-bg aria-pressed:bg-fg aria-pressed:text-bg border-l border-line"
+    >
+      {{ fullscreen() ? '✕' : '⛶' }}
+    </button>
+  </div>
+</div>
